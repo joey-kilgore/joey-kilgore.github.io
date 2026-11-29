@@ -148,11 +148,21 @@
   .edu p { font-size: 15px; color: var(--ink-2); margin: 0; }
 
   /* Projects */
-  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .project { border: 1px solid var(--rule); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; }
   .project h3 { font-size: 19px; margin-bottom: 8px; }
   .project p { font-size: 15.5px; color: var(--ink-2); flex: 1; }
-  .project .go { font-family: var(--mono); font-size: 13px; text-decoration: none; }
+  .go { font-family: var(--mono); font-size: 13px; text-decoration: none; }
+
+  .about-writing { font-size: 18px; }
+  .posts { list-style: none; padding: 0; margin: 0; }
+  .posts li { border-top: 1px solid var(--rule); }
+  .posts li:last-child { border-bottom: 1px solid var(--rule); }
+  .posts a { display: grid; grid-template-columns: 96px 1fr; gap: 18px; padding: 14px 0; text-decoration: none; color: var(--ink); }
+  .posts .pt { display: block; font-family: var(--serif); font-size: 20px; font-weight: 500; line-height: 1.3; }
+  .posts .ps { display: block; font-size: 15px; color: var(--ink-2); }
+  .posts a:hover .pt { color: var(--accent); }
+  @media (max-width: 760px) { .posts a { grid-template-columns: 1fr; gap: 2px; } }
 
   footer { margin-top: 64px; padding: 28px 0 48px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--ink-3); }
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -183,6 +193,7 @@
           <li><a href="https://scholar.google.com/citations?user=UBzRtLoAAAAJ&amp;hl=en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14Zm0-24L0 9.5l4.84 3.95A7 7 0 0 1 12 9.5a7 7 0 0 1 7.16 3.95L24 9.5 12 0Z"/></svg>Google Scholar</a></li>
           <li><a href="https://github.com/joey-kilgore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/joey-kilgore/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a></li>
+          <li><a href="https://joeyliu1221.substack.com/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.54 8.25H1.46V5.4h21.08v2.85ZM1.46 10.8V24L12 18.11 22.54 24V10.8H1.46ZM22.54 0H1.46v2.84h21.08V0Z"/></svg>Substack</a></li>
         </ul>
       </div>
       <img class="portrait" src="./photo.jpg" alt="Portrait of Joey Kilgore">
@@ -199,6 +210,7 @@
     <li><a href="#publications">Publications</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#projects">Projects</a></li>
+    <li><a href="#writing">Writing</a></li>
   </ul>
 </nav>
 
@@ -340,7 +352,7 @@
   </section>
 
   <section id="projects">
-    <h2><span class="num">06</span>Projects &amp; writing</h2>
+    <h2><span class="num">06</span>Projects</h2>
     <div class="projects">
       <div class="project">
         <h3>Sacred Semantics</h3>
@@ -357,12 +369,19 @@
         <p>Agentic LLM framework for exploring fMRI datasets through MCP tool calls; the groundwork for the NeurIPS workshop paper.</p>
         <a class="go" href="https://github.com/joey-kilgore">More on GitHub →</a>
       </div>
-      <div class="project">
-        <h3>On Bonhoeffer</h3>
-        <p>A talk for a series on the saints, on Dietrich Bonhoeffer and what it looks like to truly follow Christ.</p>
-        <a class="go" href="./blog/bonhoeffer.html">Read →</a>
-      </div>
     </div>
+  </section>
+
+  <section id="writing">
+    <h2><span class="num">07</span>Writing</h2>
+    <p class="about-writing">On <a href="https://joeyliu1221.substack.com/">Substack</a> I write about faith, technology and everything in between.</p>
+    <ul class="posts">
+      <li><a href="https://joeyliu1221.substack.com/p/on-becoming-anglican"><span class="date">May 2026</span><span><span class="pt">On Becoming Anglican</span><span class="ps">An evangelical becoming a little more like C.S. Lewis.</span></span></a></li>
+      <li><a href="https://joeyliu1221.substack.com/p/on-work"><span class="date">Apr 2025</span><span><span class="pt">On Work</span><span class="ps">Resisting the overworked, underpaid PhD-student stereotype.</span></span></a></li>
+      <li><a href="https://joeyliu1221.substack.com/p/on-prayer"><span class="date">Mar 2025</span><span><span class="pt">On Prayer</span><span class="ps">Prayer and the potential of technology.</span></span></a></li>
+      <li><a href="https://joeyliu1221.substack.com/p/on-bonhoeffer"><span class="date">Feb 2025</span><span><span class="pt">On Bonhoeffer</span><span class="ps">Pastor, martyr, prophet, spy, faithful follower of Christ.</span></span></a></li>
+    </ul>
+    <p style="margin-top:18px"><a class="go" href="https://joeyliu1221.substack.com/archive">All posts →</a> &nbsp; <a class="pill" href="https://joeyliu1221.substack.com/subscribe">Subscribe</a></p>
   </section>
 
 </main>
