@@ -211,6 +211,7 @@
     <li><a href="#experience">Experience</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#writing">Writing</a></li>
+    <li><a href="#reading">Reading</a></li>
   </ul>
 </nav>
 
@@ -386,6 +387,17 @@
     <p style="margin-top:18px"><a class="go" href="https://joeyliu1221.substack.com/archive">All posts →</a> &nbsp; <a class="pill" href="https://joeyliu1221.substack.com/subscribe">Subscribe</a></p>
   </section>
 
+  <section id="reading">
+    <h2><span class="num">08</span>Reading</h2>
+    <p class="about-writing" id="reading-lede">Since 2017 I've finished <b id="reading-n">80</b> books, at an average of <b id="reading-avg">4.4</b> stars. A few I finished most recently:</p>
+    <ul class="posts" id="reading-recent">
+      <li><a href="/reading/"><span class="date">Dec 2026</span><span><span class="pt">Antifragile</span><span class="ps">Nassim Nicholas Taleb · ★★★★★</span></span></a></li>
+      <li><a href="/reading/"><span class="date">Dec 2026</span><span><span class="pt">AI Goes to Church</span><span class="ps">Todd Korpi · ★★★½</span></span></a></li>
+      <li><a href="/reading/"><span class="date">Fall 2026</span><span><span class="pt">The Lord of the Rings</span><span class="ps">J. R. R. Tolkien · ★★★★★</span></span></a></li>
+    </ul>
+    <p style="margin-top:18px"><a class="go" href="/reading/">Full reading timeline, ratings and reviews →</a></p>
+  </section>
+
 </main>
 
 <footer>
@@ -395,5 +407,27 @@
   </div>
 </footer>
 
+<script>
+fetch('/reading/books.json').then(function (r) { return r.json(); }).then(function (books) {
+  books = books.filter(function (b) { return b.finished; });
+  if (!books.length) return;
+  var avg = books.reduce(function (s, b) { return s + +b.rating; }, 0) / books.length;
+  document.getElementById('reading-n').textContent = books.length;
+  document.getElementById('reading-avg').textContent = avg.toFixed(1);
+  var ul = document.getElementById('reading-recent');
+  var recent = books.slice().sort(function (a, b) { return String(b.finished).localeCompare(String(a.finished)); }).slice(0, 3);
+  var mon = function (d) { return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' }); };
+  ul.replaceChildren();
+  recent.forEach(function (b) {
+    var li = document.createElement('li'), a = document.createElement('a'), d = document.createElement('span'), w = document.createElement('span'), t = document.createElement('span'), p = document.createElement('span');
+    a.href = '/reading/'; d.className = 'date';
+    var w0 = String(b.whenRead || ''), ss = w0.match(/(Winter|Spring|Summer|Fall)\s+\d{4}/g);
+    d.textContent = /^\d{4}-\d{2}-\d{2}$/.test(w0) || !w0 ? mon(b.finished) : (ss ? ss[ss.length - 1] : w0);
+    t.className = 'pt'; t.textContent = String(b.title).split(':')[0];
+    var r = +b.rating; p.className = 'ps'; p.textContent = b.author + ' · ' + '★'.repeat(Math.floor(r)) + (r % 1 ? '½' : '');
+    w.append(t, p); a.append(d, w); li.append(a); ul.append(li);
+  });
+}).catch(function () {});
+</script>
 </body>
 </html>
